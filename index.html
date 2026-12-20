@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>소리결 · 감정 자막 시연</title>
+<style>
+:root{--ink:#17201e;--gray:#5f6b69;--line:#e3e9e7;--green:#0f6b57;--bg:#f4f7f6}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard","Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;align-items:baseline;gap:14px;padding:18px 28px;background:#fff;border-bottom:1px solid var(--line)}
+header strong{font-size:22px;letter-spacing:-.045em}
+header span{color:var(--gray);font-size:14px}
+main{max-width:1200px;margin:22px auto;padding:0 20px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px}
+#stage{position:relative;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/9;container-type:inline-size}
+#yt{position:absolute;inset:0;width:100%;height:100%}
+#cap{position:absolute;left:3%;right:3%;bottom:8%;text-align:center;pointer-events:none;font-weight:700;letter-spacing:-.035em;font-size:3.3cqw;line-height:1.42}
+#cap span{display:inline-block;background:rgba(8,11,11,.86);color:#fff;padding:.1em .45em;border-radius:.25em;white-space:pre-line}
+#stage:fullscreen{border-radius:0;aspect-ratio:auto;width:100vw;height:100vh}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 6px}
+.bar button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 14px;font:inherit;font-size:14px;font-weight:600;color:#34463f;cursor:pointer}
+.bar button.on{background:var(--green);border-color:var(--green);color:#fff}
+.bar .sp{flex:1}
+h1{font-size:20px;letter-spacing:-.04em;margin:14px 0 4px}
+.meta{color:var(--gray);font-size:14px;line-height:1.6}
+.warn{margin-top:10px;padding:10px 14px;border-radius:10px;background:#fff7e8;color:#7a4a00;font-size:13.5px;line-height:1.55}
+aside{background:#fff;border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;max-height:calc(100vh - 120px);position:sticky;top:20px}
+aside h2{font-size:17px;margin:0;padding:16px 18px;border-bottom:1px solid var(--line)}
+#list{overflow:auto}
+.line{display:grid;grid-template-columns:44px 1fr;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid #eef2f1;background:none;padding:11px 16px;font:inherit;font-size:15px;line-height:1.45;cursor:pointer;color:var(--ink)}
+.line small{color:var(--gray);font-size:12.5px;padding-top:2px}
+.line.on{background:#eef6f3;box-shadow:inset 3px 0 var(--green)}
+.line em{font-style:normal;font-weight:700;margin-right:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--gray);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+footer{max-width:1200px;margin:8px auto 30px;padding:0 20px;color:var(--gray);font-size:12.5px;line-height:1.6}
+@media(max-width:900px){main{grid-template-columns:1fr}aside{position:static;max-height:420px}}
+</style>
+</head>
+<body>
+<header><strong>소리결</strong><span>목소리의 감정까지 보이는 자막 · 인공지능 5조 시연</span></header>
+<main>
+<section>
+  <div id="stage"><div id="yt"></div><div id="cap"></div></div>
+  <div class="bar">
+    <button data-mode="emotion" class="on">감정 자막</button>
+    <button data-mode="plain">일반 자막</button>
+    <button data-mode="off">끄기</button>
+    <span class="sp"></span>
+    <button id="restart">처음부터</button>
+    <button id="full">전체 화면</button>
+  </div>
+  <h1 id="title"></h1>
+  <div class="meta" id="meta"></div>
+  <div class="legend" id="legend"></div>
+  <div class="warn">사람이 검수하기 전의 AI 자동 결과예요. 이 영상에는 사람의 정답 라벨이 없어 감정이 맞았는지는 확인되지 않았어요. 받아쓰기 오류도 포함될 수 있어요.</div>
+</section>
+<aside><h2>대사 목록 <small id="count" style="color:#0f6b57"></small></h2><div id="list"></div></aside>
+</main>
+<footer id="foot"></footer>
+<script>
+const DATA = {"video": "ECpKiKkHmmU", "start": 260.0, "end": 286.0, "title": "지붕뚫고 하이킥 High Kick 2, 34회, EP034, #01", "cues": [{"s": 260.482, "x": 262.642, "t": "맨날 내가 밥이지 내가", "e": "분노"}, {"s": 269.73, "x": 272.942, "t": "엄마 죽은 지 얼마나 됐다고 그러는 건지 정말", "e": "슬픔"}, {"s": 274.594, "x": 275.934, "t": "우리 아버지지만", "e": "슬픔"}, {"s": 276.474, "x": 277.844, "t": "도른 거 아닌가 싶어", "e": "놀람"}, {"s": 277.844, "x": 279.044, "t": "그런 사람 많아", "e": "슬픔"}, {"s": 279.044, "x": 280.594, "t": "그런 사람 많긴", "e": "분노"}, {"s": 281.122, "x": 284.312, "t": "엄마 살아있을 때 자기가 한 짓을 생각하면 어떻게", "e": "슬픔"}, {"s": 284.312, "x": 285.282, "t": "그럴 수가 있어", "e": "슬픔"}], "meta": "모델 C(29차) 자동 감정 자막 · 4:20~4:46 구간 · 대사 8개 · 학습에 쓰지 않은 실사 드라마, 추가 학습 없음", "footer": "영상: MBC 「지붕뚫고 하이킥」 (옛드 공식 유튜브 채널, 유튜브 삽입 재생) · 자막: 인공지능 5조 모델 C가 자동 생성한 결과 · 수업 발표용 시연 페이지"};
+const VIDEO = {"기쁨":"#FFE46A","슬픔":"#8AC7FF","분노":"#FF8E8E","놀람":"#FFAF68","공포":"#D1A8FF","혐오":"#8CE5A2"};
+const INK = {"기쁨":"#805400","슬픔":"#2159AD","분노":"#AB302F","놀람":"#98420C","공포":"#7136A6","혐오":"#246B37"};
+const $ = id => document.getElementById(id);
+let player, mode = 'emotion', current = -2;
+$('title').textContent = DATA.title;
+$('meta').textContent = DATA.meta;
+$('count').textContent = DATA.cues.length;
+$('foot').textContent = DATA.footer;
+for (const [k, c] of Object.entries(INK)) {
+  const s = document.createElement('span'), i = document.createElement('i');
+  i.style.background = VIDEO[k]; s.append(i, k); $('legend').append(s);
+}
+const n = document.createElement('span'); n.textContent = '중립은 태그 없이 대사만'; $('legend').append(n);
+const time = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+DATA.cues.forEach((c, i) => {
+  const b = document.createElement('button'); b.className = 'line'; b.dataset.i = i;
+  const t = document.createElement('small'); t.textContent = time(c.s);
+  const body = document.createElement('span');
+  if (c.e) { const em = document.createElement('em'); em.textContent = '[' + c.e + ']'; em.style.color = INK[c.e]; body.append(em); }
+  body.append(document.createTextNode(c.t));
+  b.append(t, body);
+  b.onclick = () => { if (player) { player.seekTo(c.s, true); player.playVideo(); } };
+  $('list').append(b);
+});
+function render(i) {
+  const cap = $('cap'); cap.replaceChildren();
+  document.querySelectorAll('.line.on').forEach(x => x.classList.remove('on'));
+  if (i < 0) return;
+  const row = $('list').children[i]; row.classList.add('on');
+  row.scrollIntoView({block: 'nearest'});
+  if (mode === 'off') return;
+  const c = DATA.cues[i], span = document.createElement('span');
+  if (mode === 'emotion' && c.e) { const b = document.createElement('b'); b.textContent = '[' + c.e + '] '; b.style.color = VIDEO[c.e]; span.append(b); }
+  span.append(document.createTextNode(c.t)); cap.append(span);
+}
+function tick() {
+  if (!player || !player.getCurrentTime) return;
+  const t = player.getCurrentTime();
+  const i = DATA.cues.findIndex(c => c.s <= t && t < c.x);
+  if (i !== current) { current = i; render(i); }
+}
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
+  mode = b.dataset.mode;
+  document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('on', x === b));
+  render(current);
+});
+$('restart').onclick = () => { if (player) { player.seekTo(DATA.start, true); player.playVideo(); } };
+$('full').onclick = () => { const s = $('stage'); document.fullscreenElement ? document.exitFullscreen() : s.requestFullscreen && s.requestFullscreen(); };
+window.onYouTubeIframeAPIReady = () => {
+  const vars = {start: DATA.start, rel: 0, playsinline: 1, cc_load_policy: 0, iv_load_policy: 3, fs: 0};
+  if (DATA.end) vars.end = DATA.end;
+  // 유튜브 자동 자막이 우리 자막과 겹치지 않도록 자막 모듈을 끈다.
+  const noYtCaptions = () => { try { player.unloadModule('captions'); player.unloadModule('cc'); } catch (e) {} };
+  player = new YT.Player('yt', {videoId: DATA.video, playerVars: vars, events: {
+    onReady: () => { noYtCaptions(); setInterval(tick, 80); },
+    onStateChange: e => { if (e.data === 1) noYtCaptions(); }}});
+};
+const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.append(s);
+</script>
+</body>
+</html>
